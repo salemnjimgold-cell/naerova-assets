@@ -7,24 +7,34 @@
 
 <style>
 body {
-  background: #080e1a;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
-  padding: 60px 20px;
+    background: #080d18;
+    color: white;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 60px 20px;
 }
 img {
-  width: 160px;
+    width: 150px;
+    height: 150px;
+    object-fit: contain;
+}
+h1 {
+    font-size: 48px;
+    color: #d4af37;
 }
 button {
-  background: #d4af37;
-  color: #080e1a;
-  padding: 16px 30px;
-  border: none;
-  border-radius: 12px;
-  font-size: 18px;
-  font-weight: bold;
-  cursor: pointer;
+    background: #d4af37;
+    color: #080d18;
+    padding: 18px 30px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+p {
+    color: #b8c2d4;
+    overflow-wrap: anywhere;
 }
 </style>
 </head>
@@ -34,62 +44,59 @@ button {
 <img src="NAERV-logo-256.png" alt="Naerova Logo">
 
 <h1>NAEROVA</h1>
-<h2>NAERV Token</h2>
+<h2>NAERV</h2>
 
 <p>BNB Smart Chain Testnet</p>
 <p>Total Supply: 1,000,000 NAERV</p>
 <p>Test token — No monetary value</p>
 
 <button onclick="addToken()">
-Add NAERV to MetaMask
+    Add NAERV to MetaMask
 </button>
 
 <p id="status"></p>
 
 <script>
 async function addToken() {
-  const status = document.getElementById("status");
-  const provider = window.ethereum?.providers
-    ?.find(p => p.isMetaMask)
-    || window.ethereum;
+    const status = document.getElementById('status');
 
-  if (!provider?.isMetaMask) {
-    status.textContent = "Please open MetaMask.";
-    return;
-  }
-
-  try {
-    const chainId = await provider.request({
-      method: "eth_chainId"
-    });
-
-    if (chainId !== "0x61") {
-      await provider.request({
-        method: "wallet_switchEthereumChain",
-        params: [{ chainId: "0x61" }]
-      });
+    if (!window.ethereum) {
+        status.textContent = 'Please install MetaMask.';
+        return;
     }
 
-    const added = await provider.request({
-      method: "wallet_watchAsset",
-      params: {
-        type: "ERC20",
-        options: {
-          address: "0xAADED96718414D7a189830275A8e4d3de4e80619",
-          symbol: "NAERV",
-          decimals: 18,
-          image: "https://raw.githubusercontent.com/salemnjimgold-cell/naerova-assets/main/NAERV-logo-256.png"
+    try {
+        const chainId = await window.ethereum.request({
+            method: 'eth_chainId'
+        });
+
+        if (chainId !== '0x61') {
+            await window.ethereum.request({
+                method: 'wallet_switchEthereumChain',
+                params: [{ chainId: '0x61' }]
+            });
         }
-      }
-    });
 
-    status.textContent = added
-      ? "NAERV added successfully!"
-      : "Token addition cancelled.";
+        const added = await window.ethereum.request({
+            method: 'wallet_watchAsset',
+            params: {
+                type: 'ERC20',
+                options: {
+                    address: '0xAADED96718414D7a189830275A8e4d3de4e80619',
+                    symbol: 'NAERV',
+                    decimals: 18,
+                    image: 'https://salemnjimgold-cell.github.io/naerova-assets/NAERV-logo-256.png'
+                }
+            }
+        });
 
-  } catch (error) {
-    status.textContent = error.message;
-  }
+        status.textContent = added
+            ? 'NAERV successfully added!'
+            : 'Token addition cancelled.';
+
+    } catch (error) {
+        status.textContent = error.message;
+    }
 }
 </script>
 
